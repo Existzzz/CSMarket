@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>⭐ Отзывы наших клиентов</h1>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ "%.1f"|format(avg_rating) }}</div>
+        <div class="stat-label">Средний рейтинг</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ reviews|length }}</div>
+        <div class="stat-label">Всего отзывов</div>
+    </div>
+</div>
+
+{% if current_user.is_authenticated %}
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-content">
+        <h3>Оставить отзыв</h3>
+        <form method="POST">
+            <div class="form-group">
+                <label>Оценка</label>
+                <select name="rating" required>
+                    <option value="5">★★★★★ (5)</option>
+                    <option value="4">★★★★☆ (4)</option>
+                    <option value="3">★★★☆☆ (3)</option>
+                    <option value="2">★★☆☆☆ (2)</option>
+                    <option value="1">★☆☆☆☆ (1)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Ваш отзыв</label>
+                <textarea name="comment" rows="4" required placeholder="Поделитесь своим опытом..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<div class="reviews-list">
+    {% for review in reviews %}
+    <div class="review-card">
+        <div class="review-header">
+            <span class="review-user">{{ review.user.username }}</span>
+            <span class="review-rating">
+                {% for i in range(review.rating) %}★{% endfor %}
+                {% for i in range(5 - review.rating) %}☆{% endfor %}
+            </span>
+        </div>
+        <div class="review-content">
+            <p>{{ review.comment }}</p>
+            <small>{{ review.created_at.strftime('%d.%m.%Y') }}</small>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not reviews %}
+    <p>Пока нет отзывов. Будьте первым!</p>
+{% endif %}
+{% endblock %}

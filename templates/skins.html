@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div class="card">
+        <img src="{{ skin.image_url }}" alt="{{ skin.name }}" style="width: 100%; height: auto;">
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <h1>{{ skin.name }}</h1>
+            <p><strong>Оружие:</strong> {{ skin.weapon }}</p>
+            <p><strong>Редкость:</strong> <span class="card-rarity rarity-{{ skin.rarity }}">{{ skin.rarity }}</span></p>
+            <p><strong>Продавец:</strong> {{ skin.seller.username if skin.seller else 'Система' }}</p>
+            <p><strong>Дата выставления:</strong> {{ skin.created_at.strftime('%d.%m.%Y') }}</p>
+            <div class="card-price" style="font-size: 2rem; margin: 1rem 0;">${{ "%.2f"|format(skin.price) }}</div>
+
+            {% if current_user.is_authenticated and not skin.is_sold %}
+                <form method="POST" action="{{ url_for('buy_skin', skin_id=skin.id) }}">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Купить сейчас</button>
+                </form>
+            {% elif skin.is_sold %}
+                <button class="btn btn-secondary" disabled style="width: 100%;">Продано</button>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary" style="width: 100%; text-align: center;">Войдите чтобы купить</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <div class="card-content">
+        <h2>📝 Описание</h2>
+        <p>{{ skin.name }} - редкий скин для {{ skin.weapon }} в игре CS2.
+        Отличное состояние, идеально подходит для коллекции или использования в игре.</p>
+    </div>
+</div>
+{% endblock %}

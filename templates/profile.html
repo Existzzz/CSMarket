@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>👤 Мой профиль</h1>
+
+<div class="grid" style="grid-template-columns: 1fr 2fr; gap: 2rem;">
+    <!-- Левая колонка - Информация -->
+    <div>
+        <div class="card">
+            <div class="card-content">
+                <h2>Личная информация</h2>
+                <div style="margin-top: 1rem;">
+                    <p><strong>👤 Имя:</strong> {{ current_user.username }}</p>
+                    <p><strong>📧 Email:</strong> {{ current_user.email }}</p>
+                    <p><strong>📅 Дата регистрации:</strong> {{ current_user.created_at.strftime('%d.%m.%Y') }}</p>
+                    <p><strong>💰 Баланс:</strong> <span style="color: var(--success-color); font-size: 1.5rem; font-weight: bold;">${{ "%.2f"|format(current_user.balance) }}</span></p>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" onclick="alert('Функция в разработке')">💳 Пополнить баланс</button>
+                    <button class="btn btn-danger" style="margin-left: 0.5rem;" onclick="alert('Функция в разработке')">⚙️ Настройки</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+            <div class="card-content">
+                <h2>📊 Статистика</h2>
+                <div style="margin-top: 1rem;">
+                    <p><strong>📦 Активных продаж:</strong> {{ user_skins|length }}</p>
+                    <p><strong>✅ Завершенных сделок:</strong> {{ purchased_skins|length }}</p>
+                    <p><strong>⭐ Отзывов:</strong> {{ current_user.reviews|length }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая колонка - Скины -->
+    <div>
+        <div class="card">
+            <div class="card-content">
+                <h2>📦 Мои активные объявления</h2>
+                {% if user_skins %}
+                    <div style="margin-top: 1rem;">
+                        {% for skin in user_skins %}
+                        <div style="border: 1px solid #eee; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>{{ skin.name }}</strong><br>
+                                <small>{{ skin.weapon }} - {{ skin.rarity }}</small>
+                            </div>
+                            <div>
+                                <span style="color: var(--primary-color); font-weight: bold;">${{ "%.2f"|format(skin.price) }}</span>
+                                <button class="btn btn-danger" style="margin-left: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.875rem;"
+                                        onclick="alert('Функция в разработке')">❌ Снять</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="margin-top: 1rem; color: #666;">У вас нет активных объявлений</p>
+                    <a href="{{ url_for('sell') }}" class="btn btn-primary" style="margin-top: 1rem;">➕ Выставить скин</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+            <div class="card-content">
+                <h2>✅ История покупок</h2>
+                {% if purchased_skins %}
+                    <div style="margin-top: 1rem;">
+                        {% for skin in purchased_skins %}
+                        <div style="border: 1px solid #eee; border-radius: 10px; padding: 1rem; margin-bottom: 1rem;">
+                            <p><strong>{{ skin.name }}</strong> - {{ skin.weapon }}</p>
+                            <p><small>Цена: ${{ "%.2f"|format(skin.price) }} | Куплен: {{ skin.created_at.strftime('%d.%m.%Y') }}</small></p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="margin-top: 1rem; color: #666;">У вас пока нет покупок</p>
+                    <a href="{{ url_for('buy') }}" class="btn btn-primary" style="margin-top: 1rem;">🛒 Купить скины</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <div class="card-content">
+        <h2>💡 Быстрые действия</h2>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+            <a href="{{ url_for('sell') }}" class="btn btn-primary">💰 Продать скин</a>
+            <a href="{{ url_for('buy') }}" class="btn btn-secondary">🛒 Купить скин</a>
+            <a href="{{ url_for('reviews') }}" class="btn btn-secondary">⭐ Оставить отзыв</a>
+            <button class="btn btn-danger" onclick="if(confirm('Вы уверены?')) { window.location.href='{{ url_for('logout') }}'; }">🚪 Выйти</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

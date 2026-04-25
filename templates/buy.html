@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>🛒 Купить скины CS2</h1>
+
+<div class="filters">
+    <div class="filter-group">
+        <label>Фильтр по оружию:</label>
+        <select onchange="window.location.href='?weapon='+this.value">
+            <option value="">Все</option>
+            {% for weapon in weapons %}
+                <option value="{{ weapon[0] }}">{{ weapon[0] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>Фильтр по редкости:</label>
+        <select onchange="window.location.href='?rarity='+this.value">
+            <option value="">Все</option>
+            {% for rarity in rarities %}
+                <option value="{{ rarity[0] }}">{{ rarity[0] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<div class="grid">
+    {% for skin in skins %}
+    <div class="card">
+        <img src="{{ skin.image_url }}" alt="{{ skin.name }}" class="card-image">
+        <div class="card-content">
+            <h3 class="card-title">{{ skin.name }}</h3>
+            <p>{{ skin.weapon }}</p>
+            <span class="card-rarity rarity-{{ skin.rarity }}">{{ skin.rarity }}</span>
+            <div class="card-price">${{ "%.2f"|format(skin.price) }}</div>
+            <p><small>Продавец: {{ skin.seller.username if skin.seller else 'Система' }}</small></p>
+            {% if current_user.is_authenticated %}
+                <form method="POST" action="{{ url_for('buy_skin', skin_id=skin.id) }}">
+                    <button type="submit" class="btn btn-primary">Купить</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Войдите чтобы купить</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not skins %}
+    <p>Скины не найдены.</p>
+{% endif %}
+{% endblock %}

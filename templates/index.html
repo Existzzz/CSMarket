@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Добро пожаловать в CS2 Skin Market</h1>
+    <p>Безопасная платформа для покупки и продажи скинов CS2</p>
+    {% if not current_user.is_authenticated %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Начать торговать</a>
+    {% else %}
+        <a href="{{ url_for('buy') }}" class="btn btn-primary">Купить скины</a>
+    {% endif %}
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-number">1000+</div>
+        <div class="stat-label">Активных скинов</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Довольных клиентов</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Поддержка</div>
+    </div>
+</div>
+
+<h2>🔥 Популярные скины</h2>
+<div class="grid">
+    {% for skin in recent_skins %}
+    <div class="card">
+        <img src="{{ skin.image_url }}" alt="{{ skin.name }}" class="card-image">
+        <div class="card-content">
+            <h3 class="card-title">{{ skin.name }}</h3>
+            <p>{{ skin.weapon }}</p>
+            <span class="card-rarity rarity-{{ skin.rarity }}">{{ skin.rarity }}</span>
+            <div class="card-price">${{ "%.2f"|format(skin.price) }}</div>
+            {% if current_user.is_authenticated %}
+                <form method="POST" action="{{ url_for('buy_skin', skin_id=skin.id) }}">
+                    <button type="submit" class="btn btn-primary">Купить</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Войдите чтобы купить</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

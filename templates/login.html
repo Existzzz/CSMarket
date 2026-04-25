@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-content">
+            <h1 style="text-align: center; margin-bottom: 2rem;">🔐 Вход в аккаунт</h1>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label for="username">👤 Имя пользователя</label>
+                    <input type="text" id="username" name="username" required
+                           placeholder="Введите ваше имя пользователя">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">🔒 Пароль</label>
+                    <input type="password" id="password" name="password" required
+                           placeholder="Введите пароль">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Войти
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee;">
+                <p>Нет аккаунта? <a href="{{ url_for('register') }}" style="color: var(--primary-color);">Зарегистрируйтесь</a></p>
+                <p style="margin-top: 0.5rem;">
+                    <a href="#" style="color: #666; font-size: 0.9rem;">Забыли пароль?</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box" style="margin-top: 1rem; padding: 1rem; background: #f0f0f0; border-radius: 10px; text-align: center;">
+        <p>✨ <strong>Тестовый аккаунт:</strong> user / password123</p>
+        <p>💰 <strong>Новым пользователям:</strong> +$100 бонуса!</p>
+    </div>
+</div>
+{% endblock %}

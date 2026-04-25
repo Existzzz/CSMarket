@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-content">
+            <h1 style="text-align: center; margin-bottom: 2rem;">📝 Регистрация</h1>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label for="username">👤 Имя пользователя</label>
+                    <input type="text" id="username" name="username" required
+                           placeholder="Придумайте имя пользователя"
+                           minlength="3" maxlength="80">
+                    <small>От 3 до 80 символов</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">📧 Email</label>
+                    <input type="email" id="email" name="email" required
+                           placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">🔒 Пароль</label>
+                    <input type="password" id="password" name="password" required
+                           placeholder="Придумайте пароль"
+                           minlength="6">
+                    <small>Минимум 6 символов</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">✅ Подтвердите пароль</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required
+                           placeholder="Повторите пароль">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Зарегистрироваться
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee;">
+                <p>Уже есть аккаунт? <a href="{{ url_for('login') }}" style="color: var(--primary-color);">Войдите</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box" style="margin-top: 1rem; padding: 1rem; background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-radius: 10px;">
+        <h3>🎁 Бонусы при регистрации:</h3>
+        <ul style="margin-top: 0.5rem;">
+            <li>💰 $100 на баланс</li>
+            <li>⭐ Скидка 5% на первую покупку</li>
+            <li>🎯 Приоритетная поддержка</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+// Простая валидация пароля на клиенте
+document.querySelector('form').addEventListener('submit', function(e) {
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm_password').value;
+
+    if (password !== confirm) {
+        e.preventDefault();
+        alert('Пароли не совпадают!');
+    }
+});
+</script>
+{% endblock %}

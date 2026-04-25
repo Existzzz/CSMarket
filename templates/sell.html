@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>💰 Продать скин</h1>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <div class="card-content">
+        <form method="POST">
+            <div class="form-group">
+                <label>Название скина *</label>
+                <input type="text" name="name" required placeholder="Пример: Dragon Lore">
+            </div>
+
+            <div class="form-group">
+                <label>Оружие *</label>
+                <select name="weapon" required>
+                    <option value="">Выберите оружие</option>
+                    <option value="AK-47">AK-47</option>
+                    <option value="M4A4">M4A4</option>
+                    <option value="M4A1-S">M4A1-S</option>
+                    <option value="AWP">AWP</option>
+                    <option value="Desert Eagle">Desert Eagle</option>
+                    <option value="USP-S">USP-S</option>
+                    <option value="Glock-18">Glock-18</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Редкость *</label>
+                <select name="rarity" required>
+                    <option value="">Выберите редкость</option>
+                    <option value="Consumer">Consumer (Белое)</option>
+                    <option value="Industrial">Industrial (Светло-синее)</option>
+                    <option value="Mil-Spec">Mil-Spec (Темно-синее)</option>
+                    <option value="Restricted">Restricted (Фиолетовое)</option>
+                    <option value="Classified">Classified (Розовое)</option>
+                    <option value="Covert">Covert (Красное)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Цена ($) *</label>
+                <input type="number" name="price" step="0.01" required placeholder="100.00">
+            </div>
+
+            <div class="form-group">
+                <label>URL изображения</label>
+                <input type="url" name="image_url" placeholder="https://example.com/skin.jpg">
+                <small>Оставьте пустым для использования стандартного изображения</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Выставить на продажу</button>
+        </form>
+    </div>
+</div>
+
+<div class="info-box" style="margin-top: 2rem; padding: 1rem; background: #f0f0f0; border-radius: 10px;">
+    <h3>💡 Советы по продаже:</h3>
+    <ul>
+        <li>Указывайте реальную рыночную цену</li>
+        <li>Добавляйте качественные изображения</li>
+        <li>Проверяйте актуальность информации о скине</li>
+    </ul>
+</div>
+{% endblock %}
